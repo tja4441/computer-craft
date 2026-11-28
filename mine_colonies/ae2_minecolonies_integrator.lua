@@ -86,9 +86,10 @@ local CONFIG = {
 
     stateFile          = "colony_export_state.txt",
     logFile            = "colony_export.log",
+    writeLog           = false,
     missingFile        = "missing_items.txt",
     snapshotFile       = "colony_export_snapshot.txt",
-    writeSnapshot      = true,
+    writeSnapshot      = false,
     snapshotItemLimit  = 250,    -- prevents CC computer disk exhaustion
     staleAfterSeconds  = 3600,
     debug              = true,
@@ -155,6 +156,8 @@ local function normalizeCount(value)
 end
 
 local function log(message)
+    if not CONFIG.writeLog then return end
+
     local stamp = textutils.formatTime(os.time(), true)
     local line = ("[%s] %s"):format(stamp, tostring(message))
     print(line)
