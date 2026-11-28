@@ -27,6 +27,27 @@ local function f_tostring_units(float)
     end
 end
 
+local function time_tostring(ms)
+    local sec = math.floor(ms/1000)
+    if sec < 60 then
+        return sec .. "s"
+    elseif sec < 3600 then
+        local m = math.floor(sec / 60)
+        local s = sec % 60
+        return string.format("%dm %ds", m, s)
+    elseif sec < 86400 then
+        local h = math.floor(sec / 3600)
+        local m = math.floor((sec % 3600) / 60)
+        local s = sec % 60
+        return string.format("%dh %dm %ds", h, m, s)
+    else
+        local d = math.floor(sec / 86400)
+        local h = math.floor((sec % 86400) / 3600)
+        local m = math.floor((sec % 3600) / 60)
+        return string.format("%dd %dh %dm", d, h, m)
+    end
+end
+
 function createDifferentiator(initialValue)
     local prev = initialValue
 
@@ -41,6 +62,9 @@ function createDifferentiator(initialValue)
         return diff
     end
 end
+
+local delta = createDifferentiator(0.0)
+local delta_percent = createDifferentiator(0.0)
 
 -- Display Functions
 local function display_matrix_stats(energy, energy_percent)
@@ -67,9 +91,6 @@ local function display_matrix_timeout(last_transmission_time)
 end
 
 -- Main Program Loop
-local delta = createDifferentiator(0.0)
-local delta_percent = createDifferentiator(0.0)
-
 local energy = 0.0
 local energy_percent = 0.0
 

@@ -41,6 +41,27 @@ local function mf_tostring_units(float)
     end
 end
 
+local function time_tostring(ms)
+    local sec = math.floor(ms/1000)
+    if sec < 60 then
+        return sec .. "s"
+    elseif sec < 3600 then
+        local m = math.floor(sec / 60)
+        local s = sec % 60
+        return string.format("%dm %ds", m, s)
+    elseif sec < 86400 then
+        local h = math.floor(sec / 3600)
+        local m = math.floor((sec % 3600) / 60)
+        local s = sec % 60
+        return string.format("%dh %dm %ds", h, m, s)
+    else
+        local d = math.floor(sec / 86400)
+        local h = math.floor((sec % 86400) / 3600)
+        local m = math.floor((sec % 3600) / 60)
+        return string.format("%dd %dh %dm", d, h, m)
+    end
+end
+
 -- Display Functions
 local function display_turbine_stats(steam, steam_rate, energy, energy_rate)
     print("Turbine: ")
@@ -92,7 +113,7 @@ while true do
     term.setCursorPos(1,1)
 
     if os.epoch("utc") - last_packet_time <= settings.transmission_timeout_ms then
-        display_turbine_stats(data.steam, data.steam_rate, data.energy, data.energy_rate)
+        display_turbine_stats(steam, steam_rate, energy, energy_rate)
     else
         display_turbine_timeout(last_packet_time)
     end
